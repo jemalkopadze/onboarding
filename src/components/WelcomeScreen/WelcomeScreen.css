@@ -1,0 +1,37 @@
+.welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center start;
+  padding-inline: clamp(16px, 5vw, 64px);
+  background: #000;
+  color: #fff;
+}
+
+.welcome__heading {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  margin: 0;
+  transform: translateY(clamp(0px, calc(10vh - 6vw), 5vh));
+  font-size: clamp(16px, 6vw, 64px);
+  line-height: 1.1;
+  letter-spacing: 0.025em;
+  font-weight: 800;
+}
+
+.welcome__heading span {
+  display: block;
+}
+
+@media (min-width: 600px) {
+  .welcome {
+    justify-items: center;
+  }
+}
+
+@media (min-width: 960px) {
+  .welcome__heading {
+    transform: none;
+  }
+}

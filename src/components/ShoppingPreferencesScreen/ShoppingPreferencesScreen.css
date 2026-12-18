@@ -1,0 +1,13 @@
+.shopping-options { display: grid; gap: 8px; margin-top: 28px; }
+.shopping-options button {
+  min-height: 56px;
+  padding: 12px 24px;
+  border: 1px solid #777;
+  border-radius: 0;
+  background: black;
+  color: white;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.shopping-options button:active { background: white; color: black; }

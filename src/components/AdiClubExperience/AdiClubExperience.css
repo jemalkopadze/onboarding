@@ -1,0 +1,70 @@
+.club {
+  position: relative;
+  isolation: isolate;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: minmax(min-content, 1fr) auto minmax(min-content, 1fr);
+  gap: clamp(16px, 3vh, 32px);
+  padding: max(18px, env(safe-area-inset-top)) clamp(20px, 4vw, 54px) max(24px, env(safe-area-inset-bottom));
+  background: black;
+  color: white;
+}
+.club-media, .club-overlay, .club-media > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.club-media { z-index: -2; }
+.club-media > * { object-fit: cover; }
+.club-overlay { z-index: -1; background: rgb(0 0 0 / 38%); }
+.club-header { align-self: start; text-align: center; }
+.club-progress { display: flex; gap: 5px; width: min(184px, 60%); margin: auto; }
+.club-progress span { flex: 1; height: 3px; background: #777; }
+.club-progress i { display: block; height: 100%; background: white; transform-origin: left; }
+.club-brand { margin-top: 14px; display: inline-flex; align-items: center; gap: 10px; }
+.club-brand span { padding-left: 8px; border-left: 2px solid; font-size: 18px; line-height: 1; }
+.club-close {
+  position: absolute; top: max(24px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right));
+  width: 44px; height: 44px; color: white; background: transparent; border: 0; font-size: 28px; cursor: pointer;
+}
+.club-content { text-align: center; }
+.club-icon {
+  display: inline-grid; place-items: center; width: 44px; height: 44px;
+  border: 1px solid #aaa; border-radius: 50%;
+}
+.club-content h1 {
+  margin: 4px 0 0; font: 900 clamp(48px, 8vw, 112px)/.98 'Arial Narrow', Arial, sans-serif;
+  letter-spacing: -.035em; outline: none;
+}
+.club-content p { margin: 0; font: clamp(24px, 3vw, 42px)/1.2 Georgia, serif; }
+.club-actions {
+  display: grid; gap: 8px; align-self: end; justify-self: center; width: min(100%, 320px);
+}
+.club-actions button {
+  display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; min-height: 44px;
+  border: 1px solid white; border-radius: 0; background: white; color: black;
+  font: bold 12px/1.2 Arial, sans-serif; letter-spacing: .09em; cursor: pointer;
+}
+.club-actions button:last-child { color: white; background: transparent; }
+.club-actions span { font-size: 20px; font-weight: normal; }
+.club:focus { outline: none; }
+.club-stage { display: grid; align-items: center; }
+.club-content { grid-area: 1 / 1; opacity: 0; pointer-events: none; }
+.club-media { opacity: 0; }
+.club-mask { display: block; overflow: hidden; }
+.club-line { display: block; }
+.club-progress button {
+  flex: 1; min-width: 0; min-height: 24px; padding: 0;
+  background: transparent; border: 0; cursor: pointer;
+}
+.club-progress button span { display: block; }
+.club-progress i { transform: scaleX(0); }
+
+

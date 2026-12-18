@@ -1,0 +1,90 @@
+.preference-step {
+  box-sizing: border-box;
+  display: grid;
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: max(72px, env(safe-area-inset-top)) clamp(20px, 5vw, 48px)
+    max(24px, env(safe-area-inset-bottom));
+  background: #000;
+  color: #fff;
+}
+.preference-step__progress {
+  position: absolute;
+  top: max(3vh, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  width: 56px; display: flex; align-items: center; gap: 2px;
+  height: 3px;
+  
+}
+.preference-step__progress span {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: white;
+  background: #999;
+}
+.preference-step__group {
+  width: min(100%, 342px);
+  justify-self: center;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: clamp(24px, 5vh, 40px);
+}
+.preference-step__copy {
+  align-self: center;
+}
+.preference-step h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.065em;
+  line-height: 1.2;
+  outline: none;
+}
+.preference-step p {
+  max-width: 38ch;
+  margin: 12px 0 0;
+  color: #bfbfbf;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.preference-step__continue {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 0;
+  background: white;
+  color: black;
+  font: bold 12px/1.3 Arial, sans-serif;
+  letter-spacing: 0.09em;
+  cursor: pointer;
+}
+.preference-step__continue span {
+  font-size: 21px;
+  font-weight: normal;
+}
+@media (min-width: 600px) {
+  .preference-step {
+    align-items: center;
+    padding-block: max(72px, 12vh);
+  }
+  .preference-step__group {
+    grid-template-rows: auto auto;
+  }
+}
+
+.preference-step__progress .active { background: white; height: 2px; }
+.preference-phone { width: 72px; display: block; margin-bottom: 20px; }
+@media (max-width: 599px) {
+  .preference-step { padding: 52px 0 max(10px, env(safe-area-inset-bottom)); }
+  .preference-step__group { width: 100%; gap: 0; grid-template-rows: 1fr auto; }
+  .preference-step__copy { padding-inline: 4vw; }
+  .preference-step h1 { font-size: clamp(16px, 4.5vw, 22px); }
+  .preference-step p { font-size: clamp(14px, 3.8vw, 18px); }
+  .preference-step__continue { min-height: 50px; }
+}

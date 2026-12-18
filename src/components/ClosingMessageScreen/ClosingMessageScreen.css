@@ -1,0 +1,24 @@
+.closing {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 16px;
+  color: #fff;
+  background: #000;
+  text-align: center;
+}
+.closing h1 {
+  margin: 0;
+  outline: none;
+  font-size: clamp(30px, 6vw, 80px);
+  line-height: 1.1;
+  font-weight: 900;
+}
+.closing__mask, .closing__line {
+  display: block;
+}
+.closing__mask {
+  overflow: hidden;
+}
